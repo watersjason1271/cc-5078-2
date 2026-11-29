@@ -109,10 +109,22 @@ def face_decide(corner_vals: Sequence[float], isovalue: float) -> bool:
         return True
     if val < isovalue:
         return False
-    # Exact tie (saddle lies on the surface): fixed secondary rule using only
-    # face-local scalar evidence, evaluated identically by both adjacent cells.
-    return (corner_vals[0] + corner_vals[2]) >= (
-        corner_vals[1] + corner_vals[3])
+    # Exact tie (saddle lies on the surface): the bilinear saddle sits exactly
+    # on the isovalue, so both pairings are geometrically valid in the limit.
+    # Any deterministic rule is acceptable *provided both cells sharing the
+    # face reach it*, i.e. it must be invariant under the face's cyclic
+    # relabeling.  Comparing ``corner_vals[0]+[2]`` with ``[1]+[3]`` is not
+    # (a rotation swaps the two diagonals and flips the result).  Group by the
+    # inside/outside classification instead: the inside set is the same in
+    # every relabeling because the four physical corner values are identical.
+    inside = [v for v in corner_vals if v >= isovalue]
+    outside = [v for v in corner_vals if v < isovalue]
+    inside_sum = sum(inside)
+    outside_sum = sum(outside)
+    if inside_sum != outside_sum:
+        return inside_sum > outside_sum
+    # Perfectly symmetric tie: pick the inside pairing by fixed convention.
+    return True
 
 
 # ---------------------------------------------------------------------------

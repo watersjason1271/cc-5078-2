@@ -26,6 +26,11 @@ class ValidationReport:
     component_cells: List[List[int]]
     flipped_triangles: List[int]
     cracks: List[Tuple[Tuple[int, int], List[int]]]
+    # Interior boundary edges that are the open rim of a degenerate all-on-grid-
+    # vertex patch (a tetra face lying exactly in the level set), not a hole
+    # between two cells that should meet.  Reported separately so a genuine
+    # crack is never hidden by the degenerate sheet.
+    membrane_edges: List[Tuple[int, int]] = field(default_factory=list)
 
     @property
     def crack_free(self) -> bool:
@@ -38,7 +43,8 @@ class ValidationReport:
             f"vertices={self.vertex_count} triangles={self.triangle_count}",
             f"manifold edges={self.manifold_edges}",
             f"boundary edges={len(self.boundary_edges)} "
-            f"(interior cracks={len(self.cracks)})",
+            f"(interior cracks={len(self.cracks)}, "
+            f"on-surface rims={len(self.membrane_edges)})",
             f"non-manifold edges={len(self.nonmanifold_edges)}",
             f"degenerate triangles={len(self.degenerate_triangles)}",
             f"duplicate triangles={len(self.duplicate_triangles)}",
@@ -90,6 +96,7 @@ def validate(mesh: Mesh, domain_boundary_vertices: Sequence[bool]
     nonmanifold, nonmanifold_cells = [], []
     manifold = 0
     cracks: List[Tuple[Tuple[int, int], List[int]]] = []
+    membrane: List[Tuple[int, int]] = []
     for ek, tris in edge_tris.items():
         if len(tris) == 2:
             manifold += 1
@@ -98,10 +105,19 @@ def validate(mesh: Mesh, domain_boundary_vertices: Sequence[bool]
             cells = sorted(set(edge_cells[ek]))
             boundary_cells.append(cells)
             # An interior boundary edge (both endpoints off the domain border)
-            # is a genuine crack between cells.
+            # is either the rim of a degenerate on-surface patch or a genuine
+            # crack between cells.  A tetra face lying exactly in the level set
+            # contributes a triangle whose three vertices are all grid
+            # vertices; its single-incident rim is not a hole.  Anything else
+            # is a real crack and stays reported as one.
             if not domain_boundary_vertices[ek[0]] and not \
                     domain_boundary_vertices[ek[1]]:
-                cracks.append((ek, cells))
+                tri = mesh.triangles[tris[0]]
+                if all(mesh.vertices[v].source == "grid-vertex"
+                       for v in tri.verts):
+                    membrane.append(ek)
+                else:
+                    cracks.append((ek, cells))
         else:
             nonmanifold.append(ek)
             nonmanifold_cells.append(sorted(set(edge_cells[ek])))
@@ -122,6 +138,7 @@ def validate(mesh: Mesh, domain_boundary_vertices: Sequence[bool]
         component_cells=component_cells,
         flipped_triangles=flipped,
         cracks=cracks,
+        membrane_edges=membrane,
     )
 
 

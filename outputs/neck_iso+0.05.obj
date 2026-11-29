@@ -1,6 +1,6 @@
 # isosurface extractor output
 # isovalue 0.05
-# weld_tolerance 1e-09
+# weld_tolerance 5.2e-09
 v -1.59995698 -0.14395698 -0.14395698
 v -1.56 -0.153818509 -0.153818509
 v -1.56 -0.104 -0.197487945

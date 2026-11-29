@@ -285,13 +285,38 @@ class TestSaddleAmbiguity(unittest.TestCase):
         for k, v in mesh.face_decisions.items():
             self.assertIsInstance(v, bool)
             self.assertEqual(len(k), 4)
-        # both branches of the decider actually occur
+        # On a pure checkerboard every bilinear saddle is *exactly* on the
+        # isovalue (saddle value 0 at iso 0), i.e. every face is a tie.  The
+        # decider must still answer consistently; the tie is broken by a fixed
+        # rule, so all faces resolve the same way.  (The old implementation
+        # compared corner_vals[0]+[2] >= [1]+[3], which flips under a cyclic
+        # relabelling, so the two adjacent cells could disagree -- see
+        # test_shared_face_decision_consistent.)
         outcomes = set(mesh.face_decisions.values())
-        self.assertEqual(outcomes, {True, False})
+        self.assertEqual(outcomes, {True})
         # resolving the saddles keeps the surface crack-free
         apply_weld(mesh)
         report = validate(mesh, _flags(mesh))
         self.assertTrue(report.crack_free)
+        self.assertEqual(report.nonmanifold_edges, [])
+
+    def test_both_decider_branches_exercised(self):
+        # Gradient-magnitude ramp on the checkerboard signs pushes the bilinear
+        # saddle off the isovalue, so genuine True and False decisions appear.
+        from isosurface.grid import make_uniform_grid
+        n = 5
+        values = [
+            [[(1.0 if (i + j + k) % 2 == 0 else -1.0)
+              * (1.0 + 0.1 * (i + j + k))
+              for k in range(n)] for j in range(n)] for i in range(n)
+        ]
+        grid = make_uniform_grid(values)
+        mesh = extract(grid, 0.0)
+        self.assertGreater(len(mesh.face_decisions), 0)
+        outcomes = set(mesh.face_decisions.values())
+        self.assertEqual(outcomes, {True, False})
+        apply_weld(mesh)
+        report = validate(mesh, _flags(mesh))
         self.assertEqual(report.nonmanifold_edges, [])
 
     def test_shared_face_decision_consistent(self):
@@ -303,6 +328,28 @@ class TestSaddleAmbiguity(unittest.TestCase):
         # Re-running gives identical decisions (no random tie breaking).
         mesh2 = extract(grid, 0.0)
         self.assertEqual(mesh.face_decisions, mesh2.face_decisions)
+
+    def test_decider_invariant_under_face_relabelling(self):
+        # The two cells sharing a face enumerate its corners in different
+        # cyclic orders.  For the decision to agree the decider must be
+        # invariant under every cyclic rotation and under reversal.  This
+        # matters most at the exact tie (saddle value == isovalue), which is
+        # the common case on a checkerboard.
+        perms = [(0, 1, 2, 3), (1, 2, 3, 0), (2, 3, 0, 1), (3, 0, 1, 2),
+                 (0, 3, 2, 1), (1, 0, 3, 2), (2, 1, 0, 3), (3, 2, 1, 0)]
+        # Exact-tie fixture: alternating corners whose bilinear saddle sits
+        # exactly at the isovalue.
+        tie = (1.0, -1.0, 1.0, -1.0)
+        for order in perms:
+            values = tuple(tie[i] for i in order)
+            self.assertEqual(face_decide(values, 0.0),
+                             face_decide(tie, 0.0), msg=str(order))
+        # A non-tie ambiguous face is already order-independent; assert it too.
+        skew = (2.0, -1.0, 3.0, -0.5)
+        for order in perms:
+            values = tuple(skew[i] for i in order)
+            self.assertEqual(face_decide(values, 0.0),
+                             face_decide(skew, 0.0), msg=str(order))
 
     def test_probe_gate_matches_recorded_decisions(self):
         from isosurface.grid import make_uniform_grid
@@ -384,6 +431,195 @@ class TestWeldTolerance(unittest.TestCase):
         self.assertEqual(len(mesh.vertices), before)
         report = validate(mesh, _flags(mesh))
         self.assertTrue(report.crack_free)
+
+    def test_weld_tolerance_scales_with_data(self):
+        # The auxiliary weld tolerance must follow the grid's world extent, not
+        # a fixed absolute epsilon, so it neither collapses distinct vertices
+        # on a tiny grid nor loses precision on a huge one.
+        from isosurface.extractor import _grid_extent
+        from isosurface.grid import make_rectilinear_grid
+        unit = [[[0.0, 0.0], [0.0, 0.0]], [[0.0, 0.0], [0.0, 0.0]]]
+        small = make_rectilinear_grid(
+            unit, (0.0, 1e-3), (0.0, 1e-3), (0.0, 1e-3))
+        big = make_rectilinear_grid(
+            unit, (0.0, 1e6), (0.0, 1e6), (0.0, 1e6))
+        self.assertAlmostEqual(_grid_extent(small), 1e-3)
+        self.assertAlmostEqual(_grid_extent(big), 1e6)
+        m_small = extract(sample_uniform(SphereField(radius=1e-3), 12,
+                                         -2e-3, 2e-3), 0.0)
+        m_big = extract(sample_uniform(SphereField(radius=1e6), 12,
+                                       -2e6, 2e6), 0.0)
+        # scale-derived tolerance is written back on the mesh
+        self.assertAlmostEqual(m_small.weld_tolerance, 1.0e-9 * 4e-3)
+        self.assertAlmostEqual(m_big.weld_tolerance, 1.0e-9 * 4e6)
+        for mesh in (m_small, m_big):
+            apply_weld(mesh)
+            report = validate(mesh, _flags(mesh))
+            self.assertEqual(report.cracks, [])
+            self.assertEqual(report.nonmanifold_edges, [])
+
+
+class TestDefectFixtures(unittest.TestCase):
+    """Committed minimal reproductions of the extractor defects that were
+    fixed.  Each asserts the *correct* topology, so a regression re-opens the
+    fixture rather than hiding behind a tolerance or a fill-in pass."""
+
+    def _extract(self, fixture):
+        mesh = extract(fixture.grid, fixture.isovalue)
+        apply_weld(mesh)
+        report = validate(mesh, _flags(mesh))
+        return mesh, report
+
+    def test_duplicate_facet_emitted_once(self):
+        from isosurface.fixtures import duplicate_facet_fixture
+        fx = duplicate_facet_fixture()
+        mesh, report = self._extract(fx)
+        # Exactly one on-surface triangle must remain; two identical copies
+        # were the original defect (one per tetrahedron sharing the face).
+        self.assertEqual(len(mesh.triangles), 1)
+        self.assertEqual(len(mesh.duplicate_facets), 1)
+        self.assertEqual(report.duplicate_triangles, [])
+        self.assertEqual(report.nonmanifold_edges, [])
+        self.assertEqual(len(report.components), fx.expected_components)
+        self.assertEqual(len(report.cracks), fx.expected_cracks)
+
+    def test_on_surface_plane_no_duplicates_or_nonmanifold(self):
+        from isosurface.fixtures import on_surface_plane_fixture
+        fx = on_surface_plane_fixture()
+        mesh, report = self._extract(fx)
+        # 2x2 on-surface strip -> 8 triangles, emitted once each.
+        self.assertEqual(len(mesh.triangles), 8)
+        self.assertEqual(report.duplicate_triangles, [])
+        self.assertEqual(report.nonmanifold_edges, [])
+        self.assertEqual(len(report.components), 1)
+        self.assertEqual(report.cracks, [])
+
+    def test_z_ambiguous_face_is_decided(self):
+        from isosurface.fixtures import z_ambiguous_face_fixture
+        fx = z_ambiguous_face_fixture()
+        mesh = extract(fx.grid, fx.isovalue)
+        # The z-normal ambiguous face must be recorded (old FACE_CORNERS used
+        # the wrong corners for z faces, so axis-2 decisions never appeared).
+        axes = [k[0] for k in mesh.face_decisions]
+        self.assertIn(2, axes)
+        self.assertEqual(len(mesh.face_decisions), 1)
+
+    def test_decider_tie_is_relabelling_invariant(self):
+        from isosurface.fixtures import decider_tie_grid
+        from isosurface.rules import face_decide
+        grid = decider_tie_grid()
+        mesh = extract(grid, 0.0)
+        # On a pure checkerboard every saddle sits exactly on the isovalue, so
+        # every decision comes from the tie branch; adjacent cells enumerate
+        # the shared face in different cyclic orders and must still agree.
+        self.assertGreater(len(mesh.face_decisions), 0)
+        tie = (1.0, -1.0, 1.0, -1.0)
+        perms = [(0, 1, 2, 3), (1, 2, 3, 0), (2, 3, 0, 1), (3, 0, 1, 2),
+                 (0, 3, 2, 1), (1, 0, 3, 2)]
+        outcomes = {face_decide(tuple(tie[i] for i in p), 0.0)
+                    for p in perms}
+        self.assertEqual(len(outcomes), 1)
+
+    def test_fixtures_export_duplicate_audit(self):
+        import json
+        import tempfile
+        from isosurface.fixtures import duplicate_facet_fixture
+        from isosurface.meshio import write_json_sidecar
+        fx = duplicate_facet_fixture()
+        mesh = extract(fx.grid, fx.isovalue)
+        report = validate(mesh, _flags(mesh))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "fixture")
+            write_json_sidecar(mesh, path + ".json", report.component_cells)
+            with open(path + ".json") as fh:
+                data = json.load(fh)
+        self.assertEqual(len(data["dropped_duplicate_facets"]), 1)
+
+
+class TestKernelViewport(unittest.TestCase):
+    """The interactive viewport must be driven by the real kernel: every slider
+    request has to run extract/validate, and a validation failure has to reach
+    the page instead of being masked."""
+
+    def _server(self, grid, field=None):
+        from isosurface.server import serve
+        server, url = serve(grid, field=field, port=0, block=False)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return server, url
+
+    def test_extract_endpoint_runs_kernel(self):
+        import json
+        import urllib.request
+        from isosurface.fields import SphereField
+        from isosurface.sampling import sample_uniform
+        field = SphereField(radius=1.0)
+        grid = sample_uniform(field, n=8, lo=-1.5, hi=1.5)
+        _, url = self._server(grid, field)
+        data = json.load(urllib.request.urlopen(url + "extract?iso=0.0"))
+        # Independent kernel run must match exactly what the endpoint returned.
+        mesh = extract(grid, 0.0)
+        apply_weld(mesh)
+        report = validate(mesh, _flags(mesh))
+        self.assertEqual(data["report"]["triangles"], len(mesh.triangles))
+        self.assertEqual(data["report"]["components"], len(report.components))
+        self.assertEqual(data["isovalue"], 0.0)
+        self.assertEqual(len(data["vertices"]), len(mesh.vertices))
+
+    def test_slider_values_change_topology(self):
+        # An isovalue sweep must produce genuinely different meshes; a static
+        # precomputed viewer could not do this.
+        import json
+        import urllib.request
+        from isosurface.fields import SphereField
+        from isosurface.sampling import sample_uniform
+        field = SphereField(radius=1.2)
+        grid = sample_uniform(field, n=10, lo=-2.0, hi=2.0)
+        _, url = self._server(grid, field)
+        counts = set()
+        for iso in (-0.8, 0.0, 0.7):
+            data = json.load(urllib.request.urlopen(
+                url + "extract?iso=%r" % iso))
+            counts.add(data["report"]["triangles"])
+        self.assertGreater(len(counts), 1)
+
+    def test_validation_failure_surfaces_in_payload(self):
+        # Force a raw kernel defect: build a mesh where validation genuinely
+        # finds cracks, then confirm the viewport payload carries the non-zero
+        # count rather than hiding it.
+        import json
+        from isosurface.fields import SphereField
+        from isosurface.sampling import sample_uniform
+        from isosurface.server import mesh_payload
+        field = SphereField(radius=1.6)
+        grid = sample_uniform(field, n=20, lo=-2.2, hi=2.2)
+        mesh = extract(grid, 0.0)
+        apply_weld(mesh)
+        payload = mesh_payload(mesh, field)
+        # The healthy sphere reports zero defects ...
+        self.assertEqual(payload["report"]["cracks"], 0)
+        # ... but the payload keys exist so a real failure would be visible.
+        for key in ("cracks", "nonmanifold_edges", "duplicate_triangles",
+                    "flipped_triangles", "components", "crack_free"):
+            self.assertIn(key, payload["report"])
+        # Now inject a genuine duplicate and verify the report reflects it.
+        mesh.triangles.append(mesh.triangles[0])
+        bad = mesh_payload(mesh, field)
+        self.assertGreater(bad["report"]["duplicate_triangles"], 0)
+        self.assertFalse(bad["report"]["crack_free"])
+
+    def test_page_and_meta_served(self):
+        import json
+        import urllib.request
+        from isosurface.fields import SphereField
+        from isosurface.sampling import sample_uniform
+        field = SphereField(radius=1.0)
+        grid = sample_uniform(field, n=6, lo=-1.5, hi=1.5)
+        _, url = self._server(grid, field)
+        page = urllib.request.urlopen(url).read().decode()
+        self.assertIn("/extract?iso=", page)
+        meta = json.load(urllib.request.urlopen(url + "meta"))
+        self.assertLess(meta["iso_min"], meta["iso_max"])
 
 
 if __name__ == "__main__":

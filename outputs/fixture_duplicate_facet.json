@@ -1,0 +1,144 @@
+{
+  "isovalue": 0.0,
+  "weld_tolerance": 1e-09,
+  "grid_shape": [
+    2,
+    2,
+    2
+  ],
+  "vertex_count": 3,
+  "triangle_count": 1,
+  "spatial_weld_merges": [],
+  "dropped_duplicate_facets": [
+    [
+      0,
+      1
+    ]
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        0,
+        0,
+        0
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 1,
+      "position": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "normal": [
+        -0.0,
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        1,
+        1
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 2,
+      "position": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "normal": [
+        -0.0,
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        0,
+        1,
+        1
+      ],
+      "on_domain_boundary": true
+    }
+  ],
+  "triangles": [
+    {
+      "verts": [
+        0,
+        2,
+        1
+      ],
+      "cell": 0,
+      "tetra": 2,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    }
+  ],
+  "edge_adjacency": {
+    "manifold": [],
+    "boundary": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    "nonmanifold": []
+  },
+  "components_cells": [
+    [
+      0
+    ]
+  ],
+  "face_decisions": [
+    {
+      "face": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "saddle_inside": false
+    }
+  ],
+  "body_critical": [],
+  "tetra_patch_count": [
+    {
+      "tetra_key": 2,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 3,
+      "triangles": 1
+    }
+  ]
+}

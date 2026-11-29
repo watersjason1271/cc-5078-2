@@ -118,8 +118,8 @@ def build_inside_graph(grid: Grid, isovalue: float,
                         offsets = ((0, 0, 0), (1, 0, 0),
                                    (1, 0, 1), (0, 0, 1))
                     else:
-                        offsets = ((0, 0, 0), (0, 0, 1),
-                                   (1, 0, 1), (1, 0, 0))
+                        offsets = ((0, 0, 0), (1, 0, 0),
+                                   (1, 1, 0), (0, 1, 0))
                     verts = []
                     for du, dv, dw in offsets:
                         q = [base[0] + du, base[1] + dv, base[2] + dw]

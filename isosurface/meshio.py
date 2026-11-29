@@ -59,6 +59,7 @@ def write_json_sidecar(mesh: Mesh, path: str,
         "vertex_count": len(mesh.vertices),
         "triangle_count": len(mesh.triangles),
         "spatial_weld_merges": [list(m) for m in mesh.spatial_weld_merges],
+        "dropped_duplicate_facets": [list(p) for p in mesh.duplicate_facets],
         "vertices": [
             {"id": i,
              "position": list(v.pos),

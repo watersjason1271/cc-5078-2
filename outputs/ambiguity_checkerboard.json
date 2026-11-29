@@ -1,6 +1,6 @@
 {
   "isovalue": 0.0,
-  "weld_tolerance": 1e-09,
+  "weld_tolerance": 5e-09,
   "grid_shape": [
     6,
     6,
@@ -9,6 +9,7 @@
   "vertex_count": 665,
   "triangle_count": 1500,
   "spatial_weld_merges": [],
+  "dropped_duplicate_facets": [],
   "vertices": [
     {
       "id": 0,
@@ -49231,7 +49232,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49249,7 +49250,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49267,7 +49268,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49285,7 +49286,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49303,7 +49304,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49321,7 +49322,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49339,7 +49340,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49357,7 +49358,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49375,7 +49376,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49393,7 +49394,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49411,7 +49412,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49429,7 +49430,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49447,7 +49448,7 @@
         0,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49465,7 +49466,7 @@
         0,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49483,7 +49484,7 @@
         0,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49501,7 +49502,7 @@
         1,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49519,7 +49520,7 @@
         1,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49537,7 +49538,7 @@
         2,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49555,7 +49556,7 @@
         2,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49573,7 +49574,7 @@
         2,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49591,7 +49592,7 @@
         3,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49609,7 +49610,7 @@
         3,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49627,7 +49628,7 @@
         4,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49645,7 +49646,7 @@
         4,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49663,7 +49664,7 @@
         4,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49681,7 +49682,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49699,7 +49700,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49717,7 +49718,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49735,7 +49736,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49753,7 +49754,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49771,7 +49772,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49789,7 +49790,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49807,7 +49808,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49825,7 +49826,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49843,7 +49844,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49861,7 +49862,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49879,7 +49880,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49897,7 +49898,7 @@
         0,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49915,7 +49916,7 @@
         0,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49933,7 +49934,7 @@
         0,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49951,7 +49952,7 @@
         1,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49969,7 +49970,7 @@
         1,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -49987,7 +49988,7 @@
         2,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50005,7 +50006,7 @@
         2,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50023,7 +50024,7 @@
         2,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50041,7 +50042,7 @@
         3,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50059,7 +50060,7 @@
         3,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50077,7 +50078,7 @@
         4,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50095,7 +50096,7 @@
         4,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50113,7 +50114,7 @@
         4,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50131,7 +50132,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50149,7 +50150,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50167,7 +50168,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50185,7 +50186,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50203,7 +50204,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50221,15 +50222,6 @@
         2,
         1
       ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        4,
-        2,
-        2
-      ],
       "saddle_inside": true
     },
     {
@@ -50237,9 +50229,18 @@
         0,
         4,
         2,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        4,
+        2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50257,7 +50258,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50275,7 +50276,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50293,7 +50294,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50311,7 +50312,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50329,103 +50330,13 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
         0,
         4,
         4,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        0,
-        5,
-        0,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        0,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        0,
-        5,
-        0,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        0,
-        3
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        0,
-        5,
-        0,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        1,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        0,
-        5,
-        1,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        1,
-        2
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        0,
-        5,
-        1,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        1,
         4
       ],
       "saddle_inside": true
@@ -50434,10 +50345,100 @@
       "face": [
         0,
         5,
+        0,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        0,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        0,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        0,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        0,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        1,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        1,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        1,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        1,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        1,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
         2,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50455,7 +50456,7 @@
         2,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50473,7 +50474,7 @@
         2,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50491,7 +50492,7 @@
         3,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50509,7 +50510,7 @@
         3,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50527,15 +50528,6 @@
         4,
         0
       ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        4,
-        1
-      ],
       "saddle_inside": true
     },
     {
@@ -50543,16 +50535,7 @@
         0,
         5,
         4,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        0,
-        5,
-        4,
-        3
+        1
       ],
       "saddle_inside": true
     },
@@ -50561,9 +50544,27 @@
         0,
         5,
         4,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        4,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        0,
+        5,
+        4,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50581,7 +50582,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50599,7 +50600,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50617,7 +50618,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50635,7 +50636,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50653,7 +50654,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50671,7 +50672,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50689,7 +50690,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50707,7 +50708,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50725,7 +50726,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50743,7 +50744,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50761,7 +50762,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50779,7 +50780,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50797,15 +50798,6 @@
         5,
         0
       ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        0,
-        5,
-        1
-      ],
       "saddle_inside": true
     },
     {
@@ -50813,16 +50805,7 @@
         1,
         0,
         5,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        0,
-        5,
-        3
+        1
       ],
       "saddle_inside": true
     },
@@ -50831,9 +50814,27 @@
         1,
         0,
         5,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        0,
+        5,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        0,
+        5,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50842,7 +50843,7 @@
         0,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50860,15 +50861,6 @@
         0,
         2
       ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        1,
-        0,
-        3
-      ],
       "saddle_inside": true
     },
     {
@@ -50876,9 +50868,18 @@
         1,
         1,
         0,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        1,
+        0,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50896,7 +50897,7 @@
         1,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50914,7 +50915,7 @@
         1,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50932,7 +50933,7 @@
         2,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50950,7 +50951,7 @@
         2,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50968,7 +50969,7 @@
         2,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -50986,7 +50987,7 @@
         3,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51004,7 +51005,7 @@
         3,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51022,7 +51023,7 @@
         4,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51040,7 +51041,7 @@
         4,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51058,7 +51059,7 @@
         4,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51076,15 +51077,6 @@
         5,
         1
       ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        1,
-        5,
-        2
-      ],
       "saddle_inside": true
     },
     {
@@ -51092,42 +51084,6 @@
         1,
         1,
         5,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        1,
-        5,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        0,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        0,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        0,
         2
       ],
       "saddle_inside": true
@@ -51135,232 +51091,7 @@
     {
       "face": [
         1,
-        2,
-        0,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
         1,
-        2,
-        0,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        1,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        1,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        1,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        1,
-        3
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        1,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        2,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        2,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        2,
-        2
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        2,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        2,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        3,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        3,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        3,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        3,
-        3
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        4,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        4,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        4,
-        2
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        4,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        4,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        5,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
-        5,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        2,
-        5,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        2,
         5,
         3
       ],
@@ -51369,277 +51100,7 @@
     {
       "face": [
         1,
-        2,
-        5,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
         1,
-        3,
-        0,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        0,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        0,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        0,
-        3
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        0,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        1,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        1,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        1,
-        2
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        1,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        1,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        2,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        2,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        2,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        2,
-        3
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        2,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        3,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        3,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        3,
-        2
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        3,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        3,
-        4
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        4,
-        0
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        4,
-        1
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        4,
-        2
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        4,
-        3
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        4,
-        4
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        5,
-        0
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        5,
-        1
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
-        5,
-        2
-      ],
-      "saddle_inside": true
-    },
-    {
-      "face": [
-        1,
-        3,
-        5,
-        3
-      ],
-      "saddle_inside": false
-    },
-    {
-      "face": [
-        1,
-        3,
         5,
         4
       ],
@@ -51648,6 +51109,546 @@
     {
       "face": [
         1,
+        2,
+        0,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        0,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        4,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        4,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        5,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        5,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        5,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        5,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        2,
+        5,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        0,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        0,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        1,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        1,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        3,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        3,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        4,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        4,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        4,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        4,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        5,
+        0
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        5,
+        1
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        5,
+        2
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        5,
+        3
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "saddle_inside": true
+    },
+    {
+      "face": [
+        1,
         4,
         0,
         0
@@ -51661,7 +51662,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51679,7 +51680,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51697,7 +51698,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51715,7 +51716,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51733,7 +51734,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51751,7 +51752,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51769,7 +51770,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51787,7 +51788,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51805,7 +51806,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51823,7 +51824,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51841,7 +51842,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51859,7 +51860,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51877,7 +51878,7 @@
         5,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51895,7 +51896,7 @@
         5,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51913,7 +51914,7 @@
         5,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51931,7 +51932,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51949,7 +51950,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51967,7 +51968,7 @@
         0,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51976,7 +51977,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -51994,7 +51995,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52012,7 +52013,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52039,7 +52040,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52057,7 +52058,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52075,7 +52076,7 @@
         2,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52084,7 +52085,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52102,7 +52103,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52120,7 +52121,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52147,7 +52148,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52165,7 +52166,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52183,7 +52184,7 @@
         4,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52192,7 +52193,7 @@
         0,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52210,7 +52211,7 @@
         0,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52228,7 +52229,7 @@
         0,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52255,7 +52256,7 @@
         1,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52273,7 +52274,7 @@
         1,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52291,7 +52292,7 @@
         1,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52300,7 +52301,7 @@
         2,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52318,7 +52319,7 @@
         2,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52336,7 +52337,7 @@
         2,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52363,7 +52364,7 @@
         3,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52381,7 +52382,7 @@
         3,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52399,7 +52400,7 @@
         3,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52408,7 +52409,7 @@
         4,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52426,7 +52427,7 @@
         4,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52444,7 +52445,7 @@
         4,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52471,7 +52472,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52489,7 +52490,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52507,7 +52508,7 @@
         0,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52516,7 +52517,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52534,7 +52535,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52552,7 +52553,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52579,7 +52580,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52597,7 +52598,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52615,7 +52616,7 @@
         2,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52624,7 +52625,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52642,7 +52643,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52660,7 +52661,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52687,7 +52688,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52705,7 +52706,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52723,7 +52724,7 @@
         4,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52732,7 +52733,7 @@
         0,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52750,7 +52751,7 @@
         0,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52768,7 +52769,7 @@
         0,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52795,7 +52796,7 @@
         1,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52813,7 +52814,7 @@
         1,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52831,7 +52832,7 @@
         1,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52840,7 +52841,7 @@
         2,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52858,7 +52859,7 @@
         2,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52876,7 +52877,7 @@
         2,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52903,7 +52904,7 @@
         3,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52921,7 +52922,7 @@
         3,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52939,7 +52940,7 @@
         3,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52948,7 +52949,7 @@
         4,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52966,7 +52967,7 @@
         4,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -52984,7 +52985,7 @@
         4,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53011,7 +53012,7 @@
         0,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53029,7 +53030,7 @@
         0,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53047,7 +53048,7 @@
         0,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53056,7 +53057,7 @@
         1,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53074,7 +53075,7 @@
         1,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53092,7 +53093,7 @@
         1,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53119,7 +53120,7 @@
         2,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53137,7 +53138,7 @@
         2,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53155,7 +53156,7 @@
         2,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53164,7 +53165,7 @@
         3,
         0
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53182,7 +53183,7 @@
         3,
         2
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53200,7 +53201,7 @@
         3,
         4
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53227,7 +53228,7 @@
         4,
         1
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53245,7 +53246,7 @@
         4,
         3
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     },
     {
       "face": [
@@ -53263,7 +53264,7 @@
         4,
         5
       ],
-      "saddle_inside": false
+      "saddle_inside": true
     }
   ],
   "body_critical": [],

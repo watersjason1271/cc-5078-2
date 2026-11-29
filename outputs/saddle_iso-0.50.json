@@ -1,6 +1,6 @@
 {
   "isovalue": -0.5,
-  "weld_tolerance": 1e-09,
+  "weld_tolerance": 4e-09,
   "grid_shape": [
     18,
     18,
@@ -9,6 +9,7 @@
   "vertex_count": 3080,
   "triangle_count": 5848,
   "spatial_weld_merges": [],
+  "dropped_duplicate_facets": [],
   "vertices": [
     {
       "id": 0,

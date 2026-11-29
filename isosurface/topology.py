@@ -39,12 +39,12 @@ FACE_DEFS: Tuple[Tuple[int, int], ...] = (
     (0, -1), (0, +1), (1, -1), (1, +1), (2, -1), (2, +1),
 )
 FACE_CORNERS: Tuple[Tuple[int, int, int, int], ...] = (
-    (0, 3, 7, 4),  # x low  (i)
-    (1, 5, 6, 2),  # x high
-    (0, 1, 5, 4),  # y low  (j)
-    (3, 2, 6, 7),  # y high
-    (0, 4, 5, 1),  # z low  (k)
-    (1, 2, 6, 5),  # z high
+    (0, 3, 7, 4),  # x low  (i = 0)
+    (1, 5, 6, 2),  # x high (i = 1)
+    (0, 1, 5, 4),  # y low  (j = 0)
+    (3, 2, 6, 7),  # y high (j = 1)
+    (0, 1, 2, 3),  # z low  (k = 0)
+    (4, 5, 6, 7),  # z high (k = 1)
 )
 
 # Map (corner a, corner b) -> local edge index, for quick link construction.

@@ -181,11 +181,61 @@ def scenario_ambiguity(outdir: str) -> Tuple[List[Dict], Dict]:
     return [ext], audit
 
 
+def scenario_fixtures(outdir: str) -> Dict:
+    """Run every hand-built defect fixture through the real kernel.
+
+    Each fixture encodes a known naive-extractor failure (duplicate facet,
+    on-surface plane, z-normal ambiguous face).  The kernel output must satisfy
+    the fixture's stated expectations; a mismatch is raised as a failure so the
+    fixtures can never silently pass.
+    """
+    from .fixtures import all_fixtures
+
+    audit = {}
+    for fixture in all_fixtures():
+        base = os.path.join(outdir, f"fixture_{fixture.name}")
+        ext = run_extraction(fixture.grid, fixture.isovalue, base,
+                             field=None, do_render=True)
+        report = ext["report"]
+        got = {
+            "components": len(report.components),
+            "cracks": len(report.cracks),
+            "duplicate_triangles": len(report.duplicate_triangles),
+            "nonmanifold_edges": len(report.nonmanifold_edges),
+            "membrane_edges": len(report.membrane_edges),
+            "dropped_duplicate_facets": len(ext["mesh"].duplicate_facets),
+            "triangles": report.triangle_count,
+            "description": fixture.description,
+        }
+        expected = {
+            "components": fixture.expected_components,
+            "cracks": fixture.expected_cracks,
+            "duplicate_triangles": fixture.expected_duplicate_triangles,
+            "nonmanifold_edges": fixture.expected_nonmanifold,
+        }
+        mismatches = {key: [expected[key], got[key]]
+                      for key in expected if expected[key] != got[key]}
+        audit[fixture.name] = {"got": got, "expected": expected,
+                               "mismatches": mismatches,
+                               "ok": not mismatches}
+        if mismatches:
+            print(f"FIXTURE FAILED: {fixture.name} {mismatches}")
+    return audit
+
+
 def build_html(outdir: str, scenario_outputs) -> None:
     layers = []
     for out in scenario_outputs:
         layers.append((out["mesh"].isovalue, out["mesh"]))
     write_html_viewer(layers, os.path.join(outdir, "threshold_view.html"))
+
+
+def run_server(scenario: str, host: str, port: int) -> int:
+    """Launch the kernel-driven interactive viewport for a scenario."""
+    from .server import _scenario_grid, serve
+    grid, field = _scenario_grid(scenario)
+    serve(grid, field=field, host=host, port=port)
+    return 0
 
 
 def main(argv=None) -> int:
@@ -194,9 +244,21 @@ def main(argv=None) -> int:
     parser.add_argument("--outdir", default="outputs")
     parser.add_argument("--scenario",
                         choices=["all", "sphere", "saddle", "neck",
-                                 "exact", "ambiguity"],
+                                 "exact", "ambiguity", "fixtures"],
                         default="all")
+    parser.add_argument("--serve", action="store_true",
+                        help="launch the kernel-driven interactive viewport "
+                             "for --scenario (sphere/saddle/neck) and exit")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
+
+    if args.serve:
+        scenario = args.scenario if args.scenario != "all" else "sphere"
+        if scenario not in ("sphere", "saddle", "neck"):
+            parser.error("--serve supports scenario sphere, saddle or neck")
+        return run_server(scenario, args.host, args.port)
+
     os.makedirs(args.outdir, exist_ok=True)
 
     summary: Dict[str, object] = {}
@@ -221,6 +283,12 @@ def main(argv=None) -> int:
         summary["ambiguity"] = {"extractions": [o["result"] for o in outs],
                                 "decider_audit": audit}
         all_layers.extend(outs)
+    if args.scenario in ("all", "fixtures"):
+        fixtures = scenario_fixtures(args.outdir)
+        summary["fixtures"] = fixtures
+        if any(not f["ok"] for f in fixtures.values()):
+            print("isosurface fixtures: FAIL", json.dumps(fixtures, indent=2))
+            return 1
 
     if all_layers:
         build_html(args.outdir, all_layers)

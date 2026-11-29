@@ -1,0 +1,513 @@
+{
+  "isovalue": 0.0,
+  "weld_tolerance": 2e-09,
+  "grid_shape": [
+    3,
+    3,
+    3
+  ],
+  "vertex_count": 9,
+  "triangle_count": 8,
+  "spatial_weld_merges": [],
+  "dropped_duplicate_facets": [
+    [
+      0,
+      8
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      15
+    ]
+  ],
+  "vertices": [
+    {
+      "id": 0,
+      "position": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        0,
+        0
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 1,
+      "position": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        1,
+        0
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 2,
+      "position": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        1,
+        1
+      ],
+      "on_domain_boundary": false
+    },
+    {
+      "id": 3,
+      "position": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        0,
+        1
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 4,
+      "position": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        1,
+        2
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 5,
+      "position": [
+        1.0,
+        0.0,
+        2.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        0,
+        2
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 6,
+      "position": [
+        1.0,
+        2.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        2,
+        0
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 7,
+      "position": [
+        1.0,
+        2.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        2,
+        1
+      ],
+      "on_domain_boundary": true
+    },
+    {
+      "id": 8,
+      "position": [
+        1.0,
+        2.0,
+        2.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "grid-vertex",
+      "source_ref": [
+        1,
+        2,
+        2
+      ],
+      "on_domain_boundary": true
+    }
+  ],
+  "triangles": [
+    {
+      "verts": [
+        0,
+        2,
+        1
+      ],
+      "cell": 0,
+      "tetra": 0,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        3,
+        2,
+        0
+      ],
+      "cell": 0,
+      "tetra": 5,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        3,
+        4,
+        2
+      ],
+      "cell": 1,
+      "tetra": 0,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        5,
+        4,
+        3
+      ],
+      "cell": 1,
+      "tetra": 5,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        1,
+        7,
+        6
+      ],
+      "cell": 2,
+      "tetra": 0,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        2,
+        7,
+        1
+      ],
+      "cell": 2,
+      "tetra": 5,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        2,
+        8,
+        7
+      ],
+      "cell": 3,
+      "tetra": 0,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    },
+    {
+      "verts": [
+        4,
+        8,
+        2
+      ],
+      "cell": 3,
+      "tetra": 5,
+      "sources": [
+        "grid-vertex",
+        "grid-vertex",
+        "grid-vertex"
+      ]
+    }
+  ],
+  "edge_adjacency": {
+    "manifold": [
+      [
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        0,
+        5
+      ],
+      [
+        1,
+        7,
+        4,
+        5
+      ],
+      [
+        2,
+        3,
+        1,
+        2
+      ],
+      [
+        2,
+        4,
+        2,
+        7
+      ],
+      [
+        2,
+        7,
+        5,
+        6
+      ],
+      [
+        2,
+        8,
+        6,
+        7
+      ],
+      [
+        3,
+        4,
+        2,
+        3
+      ]
+    ],
+    "boundary": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        6,
+        4
+      ],
+      [
+        3,
+        5,
+        3
+      ],
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        4,
+        8,
+        7
+      ],
+      [
+        6,
+        7,
+        4
+      ],
+      [
+        7,
+        8,
+        6
+      ]
+    ],
+    "nonmanifold": []
+  },
+  "components_cells": [
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "face_decisions": [],
+  "body_critical": [],
+  "tetra_patch_count": [
+    {
+      "tetra_key": 0,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 5,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 6,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 11,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 12,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 17,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 18,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 23,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 26,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 27,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 32,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 33,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 38,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 39,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 44,
+      "triangles": 1
+    },
+    {
+      "tetra_key": 45,
+      "triangles": 1
+    }
+  ]
+}

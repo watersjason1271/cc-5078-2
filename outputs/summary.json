@@ -4,7 +4,7 @@
       "obj": "outputs/sphere_iso-0.60.obj",
       "json": "outputs/sphere_iso-0.60.json",
       "png": "outputs/sphere_iso-0.60.png",
-      "report": "vertices=3314 triangles=6624\nmanifold edges=9936\nboundary edges=0 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
+      "report": "vertices=3314 triangles=6624\nmanifold edges=9936\nboundary edges=0 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
       "cracks": [],
       "nonmanifold": [],
       "degenerate_triangles": [],
@@ -1156,7 +1156,7 @@
       "obj": "outputs/sphere_iso+0.00.obj",
       "json": "outputs/sphere_iso+0.00.json",
       "png": "outputs/sphere_iso+0.00.png",
-      "report": "vertices=2678 triangles=5352\nmanifold edges=8028\nboundary edges=0 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
+      "report": "vertices=2678 triangles=5352\nmanifold edges=8028\nboundary edges=0 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
       "cracks": [],
       "nonmanifold": [],
       "degenerate_triangles": [],
@@ -2068,7 +2068,7 @@
       "obj": "outputs/sphere_iso+0.80.obj",
       "json": "outputs/sphere_iso+0.80.json",
       "png": "outputs/sphere_iso+0.80.png",
-      "report": "vertices=1958 triangles=3912\nmanifold edges=5868\nboundary edges=0 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
+      "report": "vertices=1958 triangles=3912\nmanifold edges=5868\nboundary edges=0 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
       "cracks": [],
       "nonmanifold": [],
       "degenerate_triangles": [],
@@ -2766,7 +2766,7 @@
       "obj": "outputs/saddle_iso-0.50.obj",
       "json": "outputs/saddle_iso-0.50.json",
       "png": "outputs/saddle_iso-0.50.png",
-      "report": "vertices=3080 triangles=5848\nmanifold edges=8618\nboundary edges=308 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
+      "report": "vertices=3080 triangles=5848\nmanifold edges=8618\nboundary edges=308 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
       "cracks": [],
       "nonmanifold": [],
       "degenerate_triangles": [],
@@ -3708,7 +3708,7 @@
       "obj": "outputs/saddle_iso+0.00.obj",
       "json": "outputs/saddle_iso+0.00.json",
       "png": "outputs/saddle_iso+0.00.png",
-      "report": "vertices=1730 triangles=3264\nmanifold edges=4800\nboundary edges=192 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
+      "report": "vertices=1730 triangles=3264\nmanifold edges=4800\nboundary edges=192 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
       "cracks": [],
       "nonmanifold": [],
       "degenerate_triangles": [],
@@ -4412,7 +4412,7 @@
       "obj": "outputs/saddle_iso+0.50.obj",
       "json": "outputs/saddle_iso+0.50.json",
       "png": "outputs/saddle_iso+0.50.png",
-      "report": "vertices=3080 triangles=5848\nmanifold edges=8618\nboundary edges=308 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
+      "report": "vertices=3080 triangles=5848\nmanifold edges=8618\nboundary edges=308 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
       "cracks": [],
       "nonmanifold": [],
       "degenerate_triangles": [],
@@ -5357,7 +5357,7 @@
         "obj": "outputs/neck_iso-0.40.obj",
         "json": "outputs/neck_iso-0.40.json",
         "png": "outputs/neck_iso-0.40.png",
-        "report": "vertices=1826 triangles=3648\nmanifold edges=5472\nboundary edges=0 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
+        "report": "vertices=1826 triangles=3648\nmanifold edges=5472\nboundary edges=0 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
         "cracks": [],
         "nonmanifold": [],
         "degenerate_triangles": [],
@@ -5965,7 +5965,7 @@
         "obj": "outputs/neck_iso+0.05.obj",
         "json": "outputs/neck_iso+0.05.json",
         "png": "outputs/neck_iso+0.05.png",
-        "report": "vertices=204 triangles=400\nmanifold edges=600\nboundary edges=0 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
+        "report": "vertices=204 triangles=400\nmanifold edges=600\nboundary edges=0 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=2\nflipped triangles=0\ncrack-free (interior sealed)=True",
         "cracks": [],
         "nonmanifold": [],
         "degenerate_triangles": [],
@@ -6168,7 +6168,7 @@
     "obj": "outputs/exact_threshold.obj",
     "json": "outputs/exact_threshold.json",
     "png": "outputs/exact_threshold.png",
-    "report": "vertices=644 triangles=1284\nmanifold edges=1926\nboundary edges=0 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
+    "report": "vertices=644 triangles=1284\nmanifold edges=1926\nboundary edges=0 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
     "cracks": [],
     "nonmanifold": [],
     "degenerate_triangles": [],
@@ -6422,7 +6422,7 @@
         "obj": "outputs/ambiguity_checkerboard.obj",
         "json": "outputs/ambiguity_checkerboard.json",
         "png": "outputs/ambiguity_checkerboard.png",
-        "report": "vertices=665 triangles=1500\nmanifold edges=2100\nboundary edges=300 (interior cracks=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
+        "report": "vertices=665 triangles=1500\nmanifold edges=2100\nboundary edges=300 (interior cracks=0, on-surface rims=0)\nnon-manifold edges=0\ndegenerate triangles=0\nduplicate triangles=0\nconnected components=1\nflipped triangles=0\ncrack-free (interior sealed)=True",
         "cracks": [],
         "nonmanifold": [],
         "degenerate_triangles": [],
@@ -6570,8 +6570,8 @@
       ],
       "isovalue": 0.0,
       "face_decisions_total": 450,
-      "decisions_saddle_inside": 225,
-      "decisions_saddle_outside": 225,
+      "decisions_saddle_inside": 450,
+      "decisions_saddle_outside": 0,
       "probe_ambiguous_faces": 300,
       "crack_free": true,
       "nonmanifold_edges": 0,
@@ -6705,6 +6705,68 @@
           124
         ]
       ]
+    }
+  },
+  "fixtures": {
+    "duplicate_facet": {
+      "got": {
+        "components": 1,
+        "cracks": 0,
+        "duplicate_triangles": 0,
+        "nonmanifold_edges": 0,
+        "membrane_edges": 0,
+        "dropped_duplicate_facets": 1,
+        "triangles": 1,
+        "description": "tetra face lying in the level set; must be emitted once"
+      },
+      "expected": {
+        "components": 1,
+        "cracks": 0,
+        "duplicate_triangles": 0,
+        "nonmanifold_edges": 0
+      },
+      "mismatches": {},
+      "ok": true
+    },
+    "on_surface_plane": {
+      "got": {
+        "components": 1,
+        "cracks": 0,
+        "duplicate_triangles": 0,
+        "nonmanifold_edges": 0,
+        "membrane_edges": 0,
+        "dropped_duplicate_facets": 8,
+        "triangles": 8,
+        "description": "interior grid plane exactly on isovalue"
+      },
+      "expected": {
+        "components": 1,
+        "cracks": 0,
+        "duplicate_triangles": 0,
+        "nonmanifold_edges": 0
+      },
+      "mismatches": {},
+      "ok": true
+    },
+    "z_ambiguous_face": {
+      "got": {
+        "components": 1,
+        "cracks": 0,
+        "duplicate_triangles": 0,
+        "nonmanifold_edges": 0,
+        "membrane_edges": 0,
+        "dropped_duplicate_facets": 0,
+        "triangles": 32,
+        "description": "diagonally ambiguous z-normal face (axis 2 decider)"
+      },
+      "expected": {
+        "components": 1,
+        "cracks": 0,
+        "duplicate_triangles": 0,
+        "nonmanifold_edges": 0
+      },
+      "mismatches": {},
+      "ok": true
     }
   }
 }

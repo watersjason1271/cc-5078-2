@@ -22,7 +22,7 @@ Fixed deterministic conventions (see :mod:`isosurface.rules`):
   spacing -- grid indices are never used as positions.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .grid import Grid
@@ -86,6 +86,7 @@ class Mesh:
     face_decisions: Dict[int, bool]
     body_critical: Dict[int, Tuple[Tuple[float, float, float], float]]
     tetra_patch_count: Dict[int, int]
+    duplicate_facets: List[Tuple[int, int]] = field(default_factory=list)
 
 
 def _sub(a, b):
@@ -136,7 +137,22 @@ def _trilinear_grad(values8: Sequence[float], p: Sequence[float]
     return (gx, gy, gz)
 
 
-def extract(grid: Grid, isovalue: float, weld_tol: float = WELD_TOL) -> Mesh:
+def _grid_extent(grid: Grid) -> float:
+    """Largest world-space span of the grid, used to scale tolerances."""
+    spans = (grid.xs[-1] - grid.xs[0],
+             grid.ys[-1] - grid.ys[0],
+             grid.zs[-1] - grid.zs[0])
+    return max(abs(s) for s in spans) or 1.0
+
+
+def extract(grid: Grid, isovalue: float,
+            weld_tol: Optional[float] = None) -> Mesh:
+    if weld_tol is None:
+        # Scale the auxiliary weld tolerance with the data so a fixed absolute
+        # epsilon neither swallows distinct vertices on a tiny grid nor exceeds
+        # the coordinate resolution on a huge one.  Topology never depends on
+        # this value: the primary weld is exact by grid edge id.
+        weld_tol = WELD_TOL * _grid_extent(grid)
     nx, ny, nz = grid.shape
     ncx, ncy, ncz = grid.cell_count
     vertices: List[Vertex] = []
@@ -361,6 +377,7 @@ def extract(grid: Grid, isovalue: float, weld_tol: float = WELD_TOL) -> Mesh:
                             else:
                                 v.normal = _norm(_add(v.normal, n))
 
+    duplicates = _drop_duplicate_facets(triangles)
     spatial_merges = _spatial_weld(vertices, weld_tol)
     return Mesh(
         vertices=vertices,
@@ -372,7 +389,38 @@ def extract(grid: Grid, isovalue: float, weld_tol: float = WELD_TOL) -> Mesh:
         face_decisions=face_decisions,
         body_critical=body_critical,
         tetra_patch_count=tetra_patch_count,
+        duplicate_facets=duplicates,
     )
+
+
+def _drop_duplicate_facets(triangles: List[Triangle]
+                           ) -> List[Tuple[int, int]]:
+    """Remove a facet emitted twice by the two tetrahedra that share it.
+
+    When a tetrahedral face lies exactly *in* the level set (all three of its
+    corners exactly on the isovalue) both tetrahedra adjacent to that face
+    emit the identical triangle.  That is a genuine double emission, not a
+    zero-thickness membrane: the two copies are the same three vertices in the
+    same winding, so keeping one preserves the surface exactly.  Facets that
+    merely coincide geometrically but come from different vertex sets are left
+    untouched (those are distinct topological entities).
+
+    Returns the (kept, dropped) triangle pairs for auditing.
+    """
+    seen: Dict[Tuple[int, int, int], int] = {}
+    keep: List[Triangle] = []
+    duplicates: List[Tuple[int, int]] = []
+    for idx, tri in enumerate(triangles):
+        key = tuple(sorted(tri.verts))
+        if len(set(key)) < 3:
+            continue  # degenerate; dropped (never emitted by caller anyway)
+        if key in seen:
+            duplicates.append((seen[key], idx))
+            continue
+        seen[key] = idx
+        keep.append(tri)
+    triangles[:] = keep
+    return duplicates
 
 
 def _orient_triangle(tri, vertices, vals, world_to_unit):
